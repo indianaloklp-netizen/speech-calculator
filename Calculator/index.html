@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta id="theme-color-meta" name="theme-color" content="#070a12" />
+    <title>Aloxen Calculator — Premium Scientific Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-theme="dark" data-accent="cyan">
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <header class="app-header glass-panel">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="avct.jpeg" alt="Logo">
+        </span>
+        <div class="brand-text">
+          <h1>VOICE Calculator</h1>
+          <p class="tagline">Scientific · Voice · Premium</p>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Toolbar">
+        <button type="button" class="chip-btn" id="btn-mode-toggle" title="Normal / Scientific (S)">
+          <span class="chip-icon" aria-hidden="true">⚛</span>
+          <span id="mode-label">Scientific</span>
+        </button>
+        <button type="button" class="chip-btn" id="btn-deg-toggle" title="Radians / Degrees">
+          <span id="angle-label">RAD</span>
+        </button>
+        <button type="button" class="chip-btn" id="btn-theme" title="Toggle theme (T)">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <div class="theme-picker-wrap">
+          <button type="button" class="chip-btn" id="btn-theme-menu" aria-expanded="false" aria-haspopup="listbox">
+            Themes ▾
+          </button>
+          <ul class="theme-menu" id="theme-menu" role="listbox" hidden>
+            <li role="option" data-accent="cyan">Neon Cyan</li>
+            <li role="option" data-accent="violet">Plasma Violet</li>
+            <li role="option" data-accent="amber">Solar Amber</li>
+            <li role="option" data-accent="rose">Rose Quartz</li>
+            <li role="option" data-accent="mint">Matrix Mint</li>
+          </ul>
+        </div>
+        <button type="button" class="chip-btn" id="btn-sound" title="Mute sounds (Alt+M)" aria-pressed="true">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="dashboard">
+      <section class="calc-column glass-panel elev">
+        <div class="display-stack">
+          <div class="preview-row">
+            <span class="preview-label">Live</span>
+            <output class="expression-preview" id="expr-preview" for="hidden-expr"></output>
+          </div>
+          <div class="result-row">
+            <output class="main-display" id="display" aria-live="polite">0</output>
+            <button type="button" class="icon-round copy-btn" id="btn-copy" title="Copy result (Ctrl+C)">
+              ⧉
+            </button>
+          </div>
+          <div class="suggestions-bar" id="suggestions" aria-label="Smart suggestions"></div>
+          <input type="hidden" id="hidden-expr" />
+        </div>
+
+        <div class="keypad scientific-hidden" id="keypad">
+          <div class="key-row">
+            <button type="button" class="key key-fn" data-action="clear">AC</button>
+            <button type="button" class="key key-fn" data-action="backspace">⌫</button>
+            <button type="button" class="key key-fn" data-action="paren-open">(</button>
+            <button type="button" class="key key-fn" data-action="paren-close">)</button>
+            <button type="button" class="key key-op" data-action="percent">%</button>
+          </div>
+          <div class="key-row sci-only">
+            <button type="button" class="key key-fn" data-insert="sin(">sin</button>
+            <button type="button" class="key key-fn" data-insert="cos(">cos</button>
+            <button type="button" class="key key-fn" data-insert="tan(">tan</button>
+            <button type="button" class="key key-fn" data-insert="log10(">log</button>
+            <button type="button" class="key key-fn" data-insert="ln(">ln</button>
+          </div>
+          <div class="key-row sci-only">
+            <button type="button" class="key key-fn" data-insert="asin(">asin</button>
+            <button type="button" class="key key-fn" data-insert="acos(">acos</button>
+            <button type="button" class="key key-fn" data-insert="atan(">atan</button>
+            <button type="button" class="key key-fn" data-insert="sqrt(">√</button>
+            <button type="button" class="key key-fn" data-action="pow">xʸ</button>
+          </div>
+          <div class="key-row sci-only">
+            <button type="button" class="key key-fn" data-insert="exp(">eˣ</button>
+            <button type="button" class="key key-fn" data-insert="pi">π</button>
+            <button type="button" class="key key-fn" data-insert="e">e</button>
+            <button type="button" class="key key-fn" data-insert="factorial(">n!</button>
+            <button type="button" class="key key-fn" data-action="inv">1/x</button>
+          </div>
+          <div class="key-row">
+            <button type="button" class="key" data-insert="7">7</button>
+            <button type="button" class="key" data-insert="8">8</button>
+            <button type="button" class="key" data-insert="9">9</button>
+            <button type="button" class="key key-op" data-insert="/">÷</button>
+            <button type="button" class="key key-mem" data-action="mc">MC</button>
+          </div>
+          <div class="key-row">
+            <button type="button" class="key" data-insert="4">4</button>
+            <button type="button" class="key" data-insert="5">5</button>
+            <button type="button" class="key" data-insert="6">6</button>
+            <button type="button" class="key key-op" data-insert="*">×</button>
+            <button type="button" class="key key-mem" data-action="mr">MR</button>
+          </div>
+          <div class="key-row">
+            <button type="button" class="key" data-insert="1">1</button>
+            <button type="button" class="key" data-insert="2">2</button>
+            <button type="button" class="key" data-insert="3">3</button>
+            <button type="button" class="key key-op" data-insert="-">−</button>
+            <button type="button" class="key key-mem" data-action="m-plus">M+</button>
+          </div>
+          <div class="key-row">
+            <button type="button" class="key" data-insert="0">0</button>
+            <button type="button" class="key" data-insert=".">.</button>
+            <button type="button" class="key key-eq" data-action="equals">=</button>
+            <button type="button" class="key key-op" data-insert="+">+</button>
+            <button type="button" class="key key-mem" data-action="m-minus">M−</button>
+          </div>
+        </div>
+
+        <div class="voice-row">
+          <button
+            type="button"
+            class="voice-btn"
+            id="btn-voice"
+            title="Voice input (V)"
+            aria-label="Voice input for calculations"
+            aria-pressed="false"
+          >
+            <span class="pulse-ring" aria-hidden="true"></span>
+            <span class="voice-label">🎙 Voice</span>
+          </button>
+          <p class="voice-hint" id="voice-status">Say numbers and operators, e.g. “two plus two times three”</p>
+        </div>
+      </section>
+
+      <aside class="side-column glass-panel elev">
+        <div class="panel-head">
+          <h2>History</h2>
+          <div class="panel-tools">
+            <button type="button" class="text-btn" id="btn-history-save">Save snapshot</button>
+            <button type="button" class="text-btn danger" id="btn-history-clear">Clear</button>
+          </div>
+        </div>
+        <ul class="history-list" id="history-list"></ul>
+        <div class="shortcuts glass-inner">
+          <h3>Shortcuts</h3>
+          <ul>
+            <li><kbd>Enter</kbd> Evaluate</li>
+            <li><kbd>Esc</kbd> Clear</li>
+            <li><kbd>Backspace</kbd> Delete</li>
+            <li><kbd>Ctrl</kbd>+<kbd>C</kbd> Copy result</li>
+            <li><kbd>S</kbd> Scientific toggle</li>
+            <li><kbd>T</kbd> Theme</li>
+            <li><kbd>Alt</kbd>+<kbd>M</kbd> Mute</li>
+            <li><kbd>V</kbd> Voice</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>Premium Scientific  Voice Calculator·</span> <br>
+      <span>❤️Created by Aloxen❤️</span>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.2.1/math.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
